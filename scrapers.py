@@ -11,9 +11,17 @@ Strategy per store:
   Walmart/Target — heavy bot detection; attempt CSS, expect failure
 """
 
+import os
 import time
 import json
 from playwright.sync_api import sync_playwright, Page, TimeoutError as PWTimeout
+
+# When bundled by PyInstaller, Playwright looks for browsers inside the temp
+# extraction dir. Override to the user's real Playwright browser cache instead.
+os.environ.setdefault(
+    "PLAYWRIGHT_BROWSERS_PATH",
+    os.path.expanduser("~/Library/Caches/ms-playwright"),
+)
 
 SEARCH_TERM = "vegetarian sausage"
 KEYWORDS = {"sausage", "brat", "chorizo", "bratwurst", "wurst"}
