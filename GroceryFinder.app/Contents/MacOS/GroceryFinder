@@ -1,0 +1,6 @@
+#!/bin/bash
+BINARY="$HOME/grocery_finder/dist/grocery-finder"
+osascript -e "tell application \"Terminal\"
+    activate
+    do script \"clear; echo 'San Diego Vegetarian Sausage Finder'; echo; \\\"$BINARY\\\"; echo; echo 'Press any key to close...'; read -n1\"
+end tell"
