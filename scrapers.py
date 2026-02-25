@@ -321,24 +321,6 @@ def check_all_chains(discovered_chains: set[str], console) -> list[dict]:
         key=lambda c: (0 if c in discovered_chains else 1, c),
     )
 
-    # Ralphs via Kroger API (if credentials configured)
-    from kroger_api import scrape_ralphs, get_credentials
-    client_id, _ = get_credentials()
-    if client_id:
-        console.print(f"  [cyan]→[/cyan] Checking [bold]Ralphs[/bold] (Kroger API)...", end=" ")
-        ralphs = scrape_ralphs(console)
-        if ralphs:
-            console.print(f"[green]{len(ralphs)} found[/green]")
-            all_products.extend(ralphs)
-        else:
-            console.print("[yellow]None found[/yellow]")
-        time.sleep(1)
-    else:
-        console.print(
-            "  [dim]Ralphs: skipped — add KROGER_CLIENT_ID/SECRET to enable "
-            "(free at developer.kroger.com)[/dim]"
-        )
-
     with sync_playwright() as pw:
         for chain in ordered:
             config = CHAIN_SCRAPERS[chain]
